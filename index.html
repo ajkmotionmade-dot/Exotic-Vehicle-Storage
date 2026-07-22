@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX VAULT — Exotic Vehicle Storage &amp; Care</title>
+<meta name="description" content="Museum-grade climate-controlled storage, white-glove care and concierge transport for exotic and collector vehicles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top">APEX<span>VAULT</span></a>
+  <nav class="nav-links">
+    <a href="#story">Experience</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#membership">Membership</a>
+    <a href="#trust">Trust</a>
+  </nav>
+  <a class="btn btn-outline nav-cta" href="#consult">Request a Consultation</a>
+</header>
+
+<!-- ══════════ 3D SCROLL STORY ══════════ -->
+<section class="story" id="story">
+  <div class="story-sticky">
+    <canvas id="scene"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Frame 0 · Hero -->
+    <div class="frame-card frame-hero" data-frame="0">
+      <p class="eyebrow">Members-only vehicle custody</p>
+      <h1>Museum-grade care<br>for extraordinary<br>machines.</h1>
+      <p class="lede">Climate-controlled storage, white-glove maintenance and concierge
+      transport for exotic cars, motorcycles and collectibles — with a live digital
+      record of every touchpoint.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#consult">Request a Consultation</a>
+        <a class="btn btn-ghost" href="#facilities">Tour the Facility</a>
+      </div>
+      <div class="scroll-cue"><span></span>Scroll to explore</div>
+    </div>
+
+    <!-- Frame 1 · Storage -->
+    <div class="frame-card frame-right" data-frame="1">
+      <p class="frame-num">01 — The Vault</p>
+      <h2>Climate-Controlled Storage</h2>
+      <p>Individually secured bays regulated to museum specification, with 24/7
+      monitored access control, VESDA early-smoke detection and clean-agent fire
+      suppression. Shared bay, private bay, or a glass-walled display suite.</p>
+      <ul class="spec-list">
+        <li><b>21°C ± 0.5</b><i>Ambient temperature</i></li>
+        <li><b>45% RH</b><i>Humidity, continuously logged</i></li>
+        <li><b>24 / 7</b><i>Monitored access &amp; CCTV</i></li>
+      </ul>
+    </div>
+
+    <!-- Frame 2 · Care -->
+    <div class="frame-card frame-left" data-frame="2">
+      <p class="frame-num">02 — The Ritual</p>
+      <h2>White-Glove Vehicle Care</h2>
+      <p>Scheduled detailing, battery conditioning, tyre pressure and rotation
+      checks, and fluid maintenance while in residence. Before collection, every
+      vehicle receives a full wake-up service — charged, topped, inspected and
+      detailed.</p>
+      <ul class="spec-list">
+        <li><b>Detail</b><i>Scheduled cadence, photographed</i></li>
+        <li><b>Tenders</b><i>Battery conditioning on every bay</i></li>
+        <li><b>Wake-up</b><i>Pre-delivery inspection &amp; prep</i></li>
+      </ul>
+    </div>
+
+    <!-- Frame 3 · Transport -->
+    <div class="frame-card frame-right" data-frame="3">
+      <p class="frame-num">03 — The Passage</p>
+      <h2>Concierge Transport</h2>
+      <p>Enclosed-trailer collection and delivery, door to door, tracked in real
+      time from your dashboard. White-glove handling for auctions, concours
+      events and private sales — your vehicle never travels exposed.</p>
+      <ul class="spec-list">
+        <li><b>Enclosed</b><i>Hard-sided, climate-managed trailers</i></li>
+        <li><b>Live GPS</b><i>Real-time tracking in transit</i></li>
+        <li><b>Door-to-door</b><i>Events, auctions, private sales</i></li>
+      </ul>
+    </div>
+
+    <!-- Frame 4 · Dashboard -->
+    <div class="frame-card frame-left" data-frame="4">
+      <p class="frame-num">04 — The Record</p>
+      <h2>Digital Vehicle Dashboard</h2>
+      <p>No black-box storage. A live camera feed of your bay, a timestamped and
+      photographed service history, secure document storage for insurance and
+      valuations, and a usage log whenever the vehicle turns a wheel.</p>
+      <ul class="spec-list">
+        <li><b>Live feed</b><i>Your bay, on your phone</i></li>
+        <li><b>Full log</b><i>Every touchpoint, evidenced</i></li>
+        <li><b>Documents</b><i>Insurance &amp; valuation vault</i></li>
+      </ul>
+    </div>
+
+    <!-- Frame 5 · Membership -->
+    <div class="frame-card frame-right" data-frame="5">
+      <p class="frame-num">05 — The Standing</p>
+      <h2>Membership Tiers</h2>
+      <p>Three levels of custody, from essential protection to full collection
+      management with a dedicated account manager and event logistics support.</p>
+      <ul class="spec-list">
+        <li><b>Essential</b><i>Storage + core upkeep</i></li>
+        <li><b>Signature</b><i>Full care + transport credits</i></li>
+        <li><b>Private Collector</b><i>Dedicated fleet management</i></li>
+      </ul>
+    </div>
+
+    <!-- Frame 6 · Outro -->
+    <div class="frame-card frame-outro" data-frame="6">
+      <p class="eyebrow">Your collection, curated</p>
+      <h2>Entrust it to the Vault.</h2>
+      <p class="lede">Consultations are private and by appointment.</p>
+      <a class="btn btn-gold" href="#consult">Request a Consultation</a>
+    </div>
+
+    <!-- progress rail -->
+    <div class="rail" id="rail" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ══════════ FACILITIES ══════════ -->
+<section class="section" id="facilities">
+  <div class="section-head">
+    <p class="eyebrow">Facilities</p>
+    <h2>Purpose-built. Purposely discreet.</h2>
+    <p class="section-sub">Unmarked, hardened facilities engineered around one job:
+    keeping irreplaceable machines in the condition they arrived in — or better.</p>
+  </div>
+  <div class="card-grid three">
+    <article class="card facility-card" role="button" tabindex="0" data-facility
+      data-title="The Meridian Vault" data-tag="Flagship"
+      data-img="assets/img/vault-flagship.jpg"
+      data-interest="Storage — single vehicle"
+      data-detail="Our flagship facility. 120 individually alarmed private bays and 14 glass-walled display suites arranged around a central atrium, with an on-site detailing atelier and a members' lounge for viewing appointments. Every bay is climate-regulated to museum specification and monitored around the clock."
+      data-specs="Clean-agent fire suppression|Biometric + escorted access|Insurance-rated Class A security|21°C ± 0.5 climate control|24/7 CCTV &amp; guard patrol">
+      <div class="card-media"><img src="assets/img/vault-flagship.jpg" alt="Classic Mercedes and Bentley behind a glass display wall" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-tag">Flagship</span>
+        <h3>The Meridian Vault</h3>
+        <p>120 private bays, 14 glass display suites, on-site detailing atelier and
+        members' lounge.</p>
+        <ul class="mini-specs">
+          <li>Clean-agent fire suppression</li>
+          <li>Biometric + escorted access</li>
+          <li>Insurance-rated Class A security</li>
+        </ul>
+        <span class="card-link">Explore facility <em>&rarr;</em></span>
+      </div>
+    </article>
+    <article class="card facility-card" role="button" tabindex="0" data-facility
+      data-title="The Longford Annex" data-tag="Collector Annex"
+      data-img="assets/img/collection.jpg"
+      data-interest="Storage — collection"
+      data-detail="A dedicated long-term residency wing built for collections rather than single cars. Fleet bays are grouped by owner, with a rotation and exercise programme that keeps every vehicle mechanically healthy, plus on-site valuation partners and a staging dock for auctions and shows."
+      data-specs="Multi-vehicle fleet bays|On-site valuation partners|Auction &amp; show staging dock|Rotation &amp; exercise programme|Dedicated account manager">
+      <div class="card-media"><img src="assets/img/collection.jpg" alt="A private warehouse lined with collector sports cars" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-tag">Collector Annex</span>
+        <h3>The Longford Annex</h3>
+        <p>Long-term residency wing for multi-vehicle collections, with dedicated
+        fleet bays and rotation scheduling.</p>
+        <ul class="mini-specs">
+          <li>Multi-vehicle fleet bays</li>
+          <li>On-site valuation partners</li>
+          <li>Auction &amp; show staging dock</li>
+        </ul>
+        <span class="card-link">Explore facility <em>&rarr;</em></span>
+      </div>
+    </article>
+    <article class="card facility-card" role="button" tabindex="0" data-facility
+      data-title="Dealer &amp; Auction Overflow" data-tag="Trade"
+      data-img="assets/img/showroom.jpg"
+      data-interest="Dealer / auction overflow"
+      data-detail="Secure B2B inventory storage for dealerships and auction houses needing overflow capacity. Rapid photographic intake and condition reporting on arrival, flexible volume terms, and the same insured, climate-controlled custody we give private collectors."
+      data-specs="Rapid photographic intake|Condition reports on arrival|Flexible volume terms|Insured while in custody|Priority collection &amp; delivery">
+      <div class="card-media"><img src="assets/img/showroom.jpg" alt="A premium multi-marque showroom floor" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-tag">Trade</span>
+        <h3>Dealer &amp; Auction Overflow</h3>
+        <p>Secure B2B inventory storage for dealerships and auction houses, with
+        rapid intake and condition reporting.</p>
+        <ul class="mini-specs">
+          <li>Rapid photographic intake</li>
+          <li>Condition reports on arrival</li>
+          <li>Flexible volume terms</li>
+        </ul>
+        <span class="card-link">Explore facility <em>&rarr;</em></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ MEMBERSHIP ══════════ -->
+<section class="section" id="membership">
+  <div class="section-head">
+    <p class="eyebrow">Membership</p>
+    <h2>Three levels of custody.</h2>
+  </div>
+  <div class="card-grid three tiers">
+    <article class="card tier">
+      <h3>Essential</h3>
+      <p class="price">from $650<span>/mo per vehicle</span></p>
+      <ul class="tier-list">
+        <li>Climate-controlled shared or private bay</li>
+        <li>Battery conditioning &amp; tyre care</li>
+        <li>Monthly condition check with photos</li>
+        <li>Digital dashboard &amp; document vault</li>
+      </ul>
+      <button type="button" class="btn btn-outline" data-tier="Essential" data-interest="Storage — single vehicle">Enquire</button>
+    </article>
+    <article class="card tier featured">
+      <span class="card-tag">Most chosen</span>
+      <h3>Signature</h3>
+      <p class="price">from $1,450<span>/mo per vehicle</span></p>
+      <ul class="tier-list">
+        <li>Everything in Essential</li>
+        <li>Scheduled full detailing &amp; fluid care</li>
+        <li>Certified specialist servicing partners</li>
+        <li>Two enclosed transport credits / year</li>
+        <li>Wake-up service on every collection</li>
+      </ul>
+      <button type="button" class="btn btn-gold" data-tier="Signature" data-interest="Storage — single vehicle">Enquire</button>
+    </article>
+    <article class="card tier">
+      <h3>Private Collector</h3>
+      <p class="price">Bespoke<span>multi-vehicle terms</span></p>
+      <ul class="tier-list">
+        <li>Everything in Signature</li>
+        <li>Dedicated account manager</li>
+        <li>Event, show &amp; auction logistics</li>
+        <li>Fleet rotation &amp; exercise programme</li>
+        <li>Glass display suite priority</li>
+      </ul>
+      <button type="button" class="btn btn-outline" data-tier="Private Collector" data-interest="Storage — collection">Enquire</button>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ TRUST ══════════ -->
+<section class="section" id="trust">
+  <div class="section-head">
+    <p class="eyebrow">Trust</p>
+    <h2>Insured custody. Evidenced care.</h2>
+  </div>
+  <div class="trust-band">
+    <img src="assets/img/detailing.jpg" alt="Exotic cars under studio lighting in a detailing atelier" loading="lazy">
+    <div class="trust-band-caption">
+      <span>The Atelier</span>
+      <p>Factory-trained specialists, studio lighting, and a photographed record of every pass.</p>
+    </div>
+  </div>
+  <div class="trust-row">
+    <div class="trust-item"><b>Insurance-backed</b><p>Named-peril coverage while in
+    our care, underwritten by specialist collector-vehicle insurers.</p></div>
+    <div class="trust-item"><b>No black box</b><p>Every touchpoint — detail, tender
+    check, movement — is timestamped, photographed and visible to you.</p></div>
+    <div class="trust-item"><b>Vetted hands</b><p>Factory-trained technicians and
+    certified exotic specialists only. No general staff ever touch a vehicle.</p></div>
+    <div class="trust-item"><b>Audited security</b><p>Independently audited access
+    control, monitored alarms and Class A perimeter security.</p></div>
+  </div>
+</section>
+
+<!-- ══════════ CONSULTATION ══════════ -->
+<section class="section consult" id="consult">
+  <div class="consult-inner">
+    <div class="consult-copy">
+      <p class="eyebrow">Begin</p>
+      <h2>Request a private consultation.</h2>
+      <p class="section-sub">Tell us about the vehicle and what it needs. A member
+      of the account team will respond within one business day.</p>
+      <p class="consult-note">Prefer to speak? <b>+61 (0) 2 8000 0000</b><br>
+      concierge@apexvault.example</p>
+    </div>
+    <form class="consult-form" id="consultForm" novalidate>
+      <div class="field-row">
+        <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <div class="field-row">
+        <label>Vehicle(s)<input type="text" name="vehicle" placeholder="e.g. 2021 McLaren 765LT" required></label>
+        <label>Interest
+          <select name="interest">
+            <option>Storage — single vehicle</option>
+            <option>Storage — collection</option>
+            <option>Transport only</option>
+            <option>Dealer / auction overflow</option>
+          </select>
+        </label>
+      </div>
+      <label>Timeline &amp; requirements<textarea name="notes" rows="4" placeholder="When do you need storage, and is there anything we should know?"></textarea></label>
+      <button class="btn btn-gold" type="submit">Submit Request</button>
+      <p class="form-done" id="formDone" hidden>Thank you — your request has been received. The account team will be in touch within one business day.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ FACILITY MODAL ══════════ -->
+<div class="modal" id="facilityModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-media"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-body">
+      <span class="card-tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDetail"></p>
+      <ul class="mini-specs" id="modalSpecs"></ul>
+      <button class="btn btn-gold" type="button" id="modalCta">Request a Consultation</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>
+    <a class="nav-logo" href="#top">APEX<span>VAULT</span></a>
+    <p>Museum-grade custody for extraordinary machines.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#facilities">Facilities</a>
+    <a href="#membership">Membership</a>
+    <a href="#trust">Trust &amp; Insurance</a>
+    <a href="#consult">Consultation</a>
+  </div>
+  <p class="footer-fine">© 2026 Apex Vault Pty Ltd. Members only. All storage subject to
+  facility terms and insurance conditions. Concept site.<br>
+  3D model: <a href="https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792" target="_blank" rel="noopener nofollow">&ldquo;Porsche 911 GT3&rdquo;</a>
+  by ChevroletSS on <a href="https://sketchfab.com" target="_blank" rel="noopener nofollow">Sketchfab</a>,
+  licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener nofollow">CC Attribution 4.0</a>.</p>
+</footer>
+
+<script type="module" src="main.js?v=3"></script>
+</body>
+</html>
