@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APEX VAULT — Exotic Vehicle Storage &amp; Care</title>
-<meta name="description" content="Museum-grade climate-controlled storage, white-glove care and concierge transport for exotic and collector vehicles.">
+<title>APEX VAULT — Exotic &amp; Luxury Car Hire</title>
+<meta name="description" content="Hire exotic and luxury cars by the day, weekend or week, detailed before every hire and delivered to your door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=16">
 <script type="importmap">
 {
   "imports": {
@@ -23,296 +23,350 @@
 <header class="nav" id="nav">
   <a class="nav-logo" href="#top">APEX<span>VAULT</span></a>
   <nav class="nav-links">
-    <a href="#story">Experience</a>
-    <a href="#facilities">Facilities</a>
-    <a href="#membership">Membership</a>
-    <a href="#trust">Trust</a>
+    <a href="#fleet">The Cars</a>
+    <a href="#rates">Ways to Hire</a>
+    <a href="#locations">Locations</a>
+    <a href="#cover">Cover</a>
   </nav>
-  <a class="btn btn-outline nav-cta" href="#consult">Request a Consultation</a>
+  <a class="btn btn-outline nav-cta" href="#booking">Book a Car</a>
 </header>
 
 <!-- ══════════ 3D SCROLL STORY ══════════ -->
 <section class="story" id="story">
+  <span class="fleet-anchor" id="fleet"></span>
   <div class="story-sticky">
     <canvas id="scene"></canvas>
     <div class="vignette"></div>
 
     <!-- Frame 0 · Hero -->
     <div class="frame-card frame-hero" data-frame="0">
-      <p class="eyebrow">Members-only vehicle custody</p>
-      <h1>Museum-grade care<br>for extraordinary<br>machines.</h1>
-      <p class="lede">Climate-controlled storage, white-glove maintenance and concierge
-      transport for exotic cars, motorcycles and collectibles — with a live digital
-      record of every touchpoint.</p>
+      <p class="eyebrow">Exotic &amp; luxury car hire</p>
+      <h1>Extraordinary<br>cars, yours for<br>the weekend.</h1>
+      <p class="lede">Hire a Porsche GT3 RS, an Audi R8 or a chauffeur-worthy Maybach
+      by the day, weekend or week. Collect it from us, or have it delivered to
+      your door.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#consult">Request a Consultation</a>
-        <a class="btn btn-ghost" href="#facilities">Tour the Facility</a>
+        <a class="btn btn-gold" href="#booking">Book a Car</a>
+        <a class="btn btn-ghost" href="#fleet">See the Cars</a>
       </div>
       <div class="scroll-cue"><span></span>Scroll to explore</div>
     </div>
 
-    <!-- Frame 1 · Storage -->
+    <!-- Frame 1 · Garage -->
     <div class="frame-card frame-right" data-frame="1">
-      <p class="frame-num">01 — The Vault</p>
-      <h2>Climate-Controlled Storage</h2>
-      <p>Individually secured bays regulated to museum specification, with 24/7
-      monitored access control, VESDA early-smoke detection and clean-agent fire
-      suppression. Shared bay, private bay, or a glass-walled display suite.</p>
+      <p class="frame-num">01 — The Garage</p>
+      <h2>Kept in Perfect Condition</h2>
+      <p>Between hires, every car rests in its own secure, climate-controlled bay.
+      The car you choose is the exact car you drive, never “or similar”.</p>
       <ul class="spec-list">
-        <li><b>21°C ± 0.5</b><i>Ambient temperature</i></li>
-        <li><b>45% RH</b><i>Humidity, continuously logged</i></li>
-        <li><b>24 / 7</b><i>Monitored access &amp; CCTV</i></li>
+        <li><b>Exact car</b><i>No substitutes, no “or similar”</i></li>
+        <li><b>Own bay</b><i>Climate-controlled between hires</i></li>
+        <li><b>24 / 7</b><i>Monitored garage &amp; CCTV</i></li>
       </ul>
     </div>
 
-    <!-- Frame 2 · Care -->
+    <!-- Frame 2 · Preparation -->
     <div class="frame-card frame-left" data-frame="2">
-      <p class="frame-num">02 — The Ritual</p>
-      <h2>White-Glove Vehicle Care</h2>
-      <p>Scheduled detailing, battery conditioning, tyre pressure and rotation
-      checks, and fluid maintenance while in residence. Before collection, every
-      vehicle receives a full wake-up service — charged, topped, inspected and
-      detailed.</p>
+      <p class="frame-num">02 — The Preparation</p>
+      <h2>Detailed Before Every Hire</h2>
+      <p>Before you collect, the car is hand-detailed and inspected: tyres, brakes,
+      fluids and battery. It’s handed over with a full tank and a walk-through of
+      the controls, so you leave knowing how everything works.</p>
       <ul class="spec-list">
-        <li><b>Detail</b><i>Scheduled cadence, photographed</i></li>
-        <li><b>Tenders</b><i>Battery conditioning on every bay</i></li>
-        <li><b>Wake-up</b><i>Pre-delivery inspection &amp; prep</i></li>
+        <li><b>Detailed</b><i>Hand-washed, inside and out</i></li>
+        <li><b>Inspected</b><i>Tyres, brakes, fluids, battery</i></li>
+        <li><b>Full tank</b><i>Ready to drive at handover</i></li>
       </ul>
     </div>
 
-    <!-- Frame 3 · Transport -->
+    <!-- Frame 3 · Delivery -->
     <div class="frame-card frame-right" data-frame="3">
-      <p class="frame-num">03 — The Passage</p>
-      <h2>Concierge Transport</h2>
-      <p>Enclosed-trailer collection and delivery, door to door, tracked in real
-      time from your dashboard. White-glove handling for auctions, concours
-      events and private sales — your vehicle never travels exposed.</p>
+      <p class="frame-num">03 — The Delivery</p>
+      <h2>Delivered to Your Door</h2>
+      <p>We bring the car to your home, hotel, airport or venue in an enclosed
+      trailer, and pick it up when you’re finished. Follow it on the way with
+      live tracking.</p>
       <ul class="spec-list">
-        <li><b>Enclosed</b><i>Hard-sided, climate-managed trailers</i></li>
-        <li><b>Live GPS</b><i>Real-time tracking in transit</i></li>
-        <li><b>Door-to-door</b><i>Events, auctions, private sales</i></li>
+        <li><b>Door-to-door</b><i>Home, hotel, airport or venue</i></li>
+        <li><b>Enclosed</b><i>Arrives clean, with no added kilometres</i></li>
+        <li><b>Live GPS</b><i>See when it will reach you</i></li>
       </ul>
     </div>
 
     <!-- Frame 4 · Dashboard -->
     <div class="frame-card frame-left" data-frame="4">
-      <p class="frame-num">04 — The Record</p>
-      <h2>Digital Vehicle Dashboard</h2>
-      <p>No black-box storage. A live camera feed of your bay, a timestamped and
-      photographed service history, secure document storage for insurance and
-      valuations, and a usage log whenever the vehicle turns a wheel.</p>
+      <p class="frame-num">04 — The Booking</p>
+      <h2>Your Hire, on Your Phone</h2>
+      <p>One dashboard for the whole hire. Upload your licence, see the car’s
+      condition photos from handover, check the kilometres you have left, and
+      ask for an extra day without making a call.</p>
       <ul class="spec-list">
-        <li><b>Live feed</b><i>Your bay, on your phone</i></li>
-        <li><b>Full log</b><i>Every touchpoint, evidenced</i></li>
-        <li><b>Documents</b><i>Insurance &amp; valuation vault</i></li>
+        <li><b>Licence</b><i>Verified before you arrive</i></li>
+        <li><b>Photos</b><i>Condition recorded at handover</i></li>
+        <li><b>Kilometres</b><i>Used and remaining, live</i></li>
       </ul>
     </div>
 
-    <!-- Frame 5 · Membership -->
+    <!-- Frame 5 · Ways to hire -->
     <div class="frame-card frame-right" data-frame="5">
-      <p class="frame-num">05 — The Standing</p>
-      <h2>Membership Tiers</h2>
-      <p>Three levels of custody, from essential protection to full collection
-      management with a dedicated account manager and event logistics support.</p>
+      <p class="frame-num">05 — The Options</p>
+      <h2>Three Ways to Hire</h2>
+      <p>Take a car for a day, make a weekend of it, or let us look after the cars
+      for a wedding, shoot or company event.</p>
       <ul class="spec-list">
-        <li><b>Essential</b><i>Storage + core upkeep</i></li>
-        <li><b>Signature</b><i>Full care + transport credits</i></li>
-        <li><b>Private Collector</b><i>Dedicated fleet management</i></li>
+        <li><b>Day Hire</b><i>One day or more, self-drive</i></li>
+        <li><b>Weekend Escape</b><i>Three days at a lower rate</i></li>
+        <li><b>Events</b><i>Chauffeurs and multiple cars</i></li>
       </ul>
     </div>
 
-    <!-- Frame 6 · Outro -->
-    <div class="frame-card frame-outro" data-frame="6">
-      <p class="eyebrow">Your collection, curated</p>
-      <h2>Entrust it to the Vault.</h2>
-      <p class="lede">Consultations are private and by appointment.</p>
-      <a class="btn btn-gold" href="#consult">Request a Consultation</a>
+    <!-- Frame 6 · Car selector (cars and circles are rendered in WebGL) -->
+    <div class="selector-nav" id="selectorNav" inert>
+      <button id="carPrev" type="button" aria-label="Previous car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <button id="carNext" type="button" aria-label="Next car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+      <span class="sr-only" id="selectorLive" aria-live="polite"></span>
     </div>
+
+    <section class="car-info" id="carInfo" aria-label="Selected car" inert>
+      <p class="frame-num" id="infoKind"></p>
+      <h2 id="infoName"></h2>
+      <dl class="car-stats" id="infoSpecs"></dl>
+      <p class="info-rate">From <b id="infoRate"></b> a day</p>
+      <button class="btn btn-gold" id="infoOpen" type="button">Details &amp; 360° view</button>
+    </section>
+
+    <section class="car-detail" id="carDetail" aria-labelledby="detailName" inert>
+      <button class="detail-back" id="detailBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>All cars</button>
+      <p class="frame-num" id="detailKind"></p>
+      <h2 id="detailName"></h2>
+      <p class="detail-about" id="detailAbout"></p>
+      <dl class="detail-specs" id="detailSpecs"></dl>
+      <div class="detail-prices">
+        <p><span>1 day</span><b id="rateDay"></b></p>
+        <p><span>3 days</span><b id="rateWeekend"></b></p>
+        <p><span>7 days</span><b id="rateWeek"></b></p>
+      </div>
+      <button class="btn btn-gold" id="detailBook" type="button">Book this car</button>
+      <p class="detail-note">Indicative rates in Australian dollars, with 200 km a day included. Security bond and driver checks apply. Performance figures are the manufacturer’s.</p>
+    </section>
+    <p class="drag-hint" aria-hidden="true">Drag to look around<span> · scroll to zoom</span></p>
 
     <!-- progress rail -->
     <div class="rail" id="rail" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- ══════════ FACILITIES ══════════ -->
-<section class="section" id="facilities">
+<!-- ══════════ WAYS TO HIRE ══════════ -->
+<section class="section" id="rates">
   <div class="section-head">
-    <p class="eyebrow">Facilities</p>
-    <h2>Purpose-built. Purposely discreet.</h2>
-    <p class="section-sub">Unmarked, hardened facilities engineered around one job:
-    keeping irreplaceable machines in the condition they arrived in — or better.</p>
-  </div>
-  <div class="card-grid three">
-    <article class="card facility-card" role="button" tabindex="0" data-facility
-      data-title="The Meridian Vault" data-tag="Flagship"
-      data-img="assets/img/vault-flagship.jpg"
-      data-interest="Storage — single vehicle"
-      data-detail="Our flagship facility. 120 individually alarmed private bays and 14 glass-walled display suites arranged around a central atrium, with an on-site detailing atelier and a members' lounge for viewing appointments. Every bay is climate-regulated to museum specification and monitored around the clock."
-      data-specs="Clean-agent fire suppression|Biometric + escorted access|Insurance-rated Class A security|21°C ± 0.5 climate control|24/7 CCTV &amp; guard patrol">
-      <div class="card-media"><img src="assets/img/vault-flagship.jpg" alt="Classic Mercedes and Bentley behind a glass display wall" loading="lazy"></div>
-      <div class="card-body">
-        <span class="card-tag">Flagship</span>
-        <h3>The Meridian Vault</h3>
-        <p>120 private bays, 14 glass display suites, on-site detailing atelier and
-        members' lounge.</p>
-        <ul class="mini-specs">
-          <li>Clean-agent fire suppression</li>
-          <li>Biometric + escorted access</li>
-          <li>Insurance-rated Class A security</li>
-        </ul>
-        <span class="card-link">Explore facility <em>&rarr;</em></span>
-      </div>
-    </article>
-    <article class="card facility-card" role="button" tabindex="0" data-facility
-      data-title="The Longford Annex" data-tag="Collector Annex"
-      data-img="assets/img/collection.jpg"
-      data-interest="Storage — collection"
-      data-detail="A dedicated long-term residency wing built for collections rather than single cars. Fleet bays are grouped by owner, with a rotation and exercise programme that keeps every vehicle mechanically healthy, plus on-site valuation partners and a staging dock for auctions and shows."
-      data-specs="Multi-vehicle fleet bays|On-site valuation partners|Auction &amp; show staging dock|Rotation &amp; exercise programme|Dedicated account manager">
-      <div class="card-media"><img src="assets/img/collection.jpg" alt="A private warehouse lined with collector sports cars" loading="lazy"></div>
-      <div class="card-body">
-        <span class="card-tag">Collector Annex</span>
-        <h3>The Longford Annex</h3>
-        <p>Long-term residency wing for multi-vehicle collections, with dedicated
-        fleet bays and rotation scheduling.</p>
-        <ul class="mini-specs">
-          <li>Multi-vehicle fleet bays</li>
-          <li>On-site valuation partners</li>
-          <li>Auction &amp; show staging dock</li>
-        </ul>
-        <span class="card-link">Explore facility <em>&rarr;</em></span>
-      </div>
-    </article>
-    <article class="card facility-card" role="button" tabindex="0" data-facility
-      data-title="Dealer &amp; Auction Overflow" data-tag="Trade"
-      data-img="assets/img/showroom.jpg"
-      data-interest="Dealer / auction overflow"
-      data-detail="Secure B2B inventory storage for dealerships and auction houses needing overflow capacity. Rapid photographic intake and condition reporting on arrival, flexible volume terms, and the same insured, climate-controlled custody we give private collectors."
-      data-specs="Rapid photographic intake|Condition reports on arrival|Flexible volume terms|Insured while in custody|Priority collection &amp; delivery">
-      <div class="card-media"><img src="assets/img/showroom.jpg" alt="A premium multi-marque showroom floor" loading="lazy"></div>
-      <div class="card-body">
-        <span class="card-tag">Trade</span>
-        <h3>Dealer &amp; Auction Overflow</h3>
-        <p>Secure B2B inventory storage for dealerships and auction houses, with
-        rapid intake and condition reporting.</p>
-        <ul class="mini-specs">
-          <li>Rapid photographic intake</li>
-          <li>Condition reports on arrival</li>
-          <li>Flexible volume terms</li>
-        </ul>
-        <span class="card-link">Explore facility <em>&rarr;</em></span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ══════════ MEMBERSHIP ══════════ -->
-<section class="section" id="membership">
-  <div class="section-head">
-    <p class="eyebrow">Membership</p>
-    <h2>Three levels of custody.</h2>
+    <p class="eyebrow">Ways to hire</p>
+    <h2>A day, a weekend, or an occasion.</h2>
   </div>
   <div class="card-grid three tiers">
     <article class="card tier">
-      <h3>Essential</h3>
-      <p class="price">from $650<span>/mo per vehicle</span></p>
+      <h3>Day Hire</h3>
+      <p class="price">from <b data-from-days="1">A$450</b><span>per day</span></p>
       <ul class="tier-list">
-        <li>Climate-controlled shared or private bay</li>
-        <li>Battery conditioning &amp; tyre care</li>
-        <li>Monthly condition check with photos</li>
-        <li>Digital dashboard &amp; document vault</li>
+        <li>Any car in the collection, self-drive</li>
+        <li>200 km included each day</li>
+        <li>Comprehensive cover included</li>
+        <li>20% off the daily rate from seven days</li>
       </ul>
-      <button type="button" class="btn btn-outline" data-tier="Essential" data-interest="Storage — single vehicle">Enquire</button>
+      <button type="button" class="btn btn-outline" data-tier="Day Hire">Book a day</button>
     </article>
     <article class="card tier featured">
-      <span class="card-tag">Most chosen</span>
-      <h3>Signature</h3>
-      <p class="price">from $1,450<span>/mo per vehicle</span></p>
+      <span class="card-tag">Best for a getaway</span>
+      <h3>Weekend Escape</h3>
+      <p class="price">from <b data-from-days="3">A$1,220</b><span>for three days</span></p>
       <ul class="tier-list">
-        <li>Everything in Essential</li>
-        <li>Scheduled full detailing &amp; fluid care</li>
-        <li>Certified specialist servicing partners</li>
-        <li>Two enclosed transport credits / year</li>
-        <li>Wake-up service on every collection</li>
+        <li>Everything in Day Hire</li>
+        <li>10% off the daily rate</li>
+        <li>600 km to use however you like</li>
+        <li>Collect Friday, return Monday</li>
+        <li>Suggested driving routes</li>
       </ul>
-      <button type="button" class="btn btn-gold" data-tier="Signature" data-interest="Storage — single vehicle">Enquire</button>
+      <button type="button" class="btn btn-gold" data-tier="Weekend Escape">Book a weekend</button>
     </article>
     <article class="card tier">
-      <h3>Private Collector</h3>
-      <p class="price">Bespoke<span>multi-vehicle terms</span></p>
+      <h3>Events &amp; Chauffeur</h3>
+      <p class="price">Bespoke<span>quoted per event</span></p>
       <ul class="tier-list">
-        <li>Everything in Signature</li>
-        <li>Dedicated account manager</li>
-        <li>Event, show &amp; auction logistics</li>
-        <li>Fleet rotation &amp; exercise programme</li>
-        <li>Glass display suite priority</li>
+        <li>Weddings, formals and film shoots</li>
+        <li>Professional chauffeurs</li>
+        <li>Several cars, delivered together</li>
+        <li>One coordinator from booking to return</li>
+        <li>Invoicing for business clients</li>
       </ul>
-      <button type="button" class="btn btn-outline" data-tier="Private Collector" data-interest="Storage — collection">Enquire</button>
+      <button type="button" class="btn btn-outline" data-tier="Events &amp; Chauffeur">Request a quote</button>
     </article>
   </div>
 </section>
 
-<!-- ══════════ TRUST ══════════ -->
-<section class="section" id="trust">
+<!-- ══════════ LOCATIONS ══════════ -->
+<section class="section" id="locations">
   <div class="section-head">
-    <p class="eyebrow">Trust</p>
-    <h2>Insured custody. Evidenced care.</h2>
+    <p class="eyebrow">Locations</p>
+    <h2>Collect it here, or we’ll come to you.</h2>
+    <p class="section-sub">Each location has a private handover bay, secure parking for
+    your own car, and someone who knows the car you’re about to drive.</p>
   </div>
-  <div class="trust-band">
-    <img src="assets/img/detailing.jpg" alt="Exotic cars under studio lighting in a detailing atelier" loading="lazy">
+  <div class="card-grid three">
+    <article class="card location-card" role="button" tabindex="0" data-location
+      data-title="The Meridian Showroom" data-tag="Flagship"
+      data-img="assets/img/vault-flagship.jpg"
+      data-detail="Our flagship showroom and the easiest place to start. See the cars up close before you choose, sit in the one you like, and take your time over the handover. Your own car can stay in our secure garage while you’re away."
+      data-specs="View the cars before you book|Private handover bay|Secure parking for your car|Early and late collection by arrangement|Members of the team on site daily">
+      <div class="card-media"><img src="assets/img/vault-flagship.jpg" alt="Classic Mercedes and Bentley behind a glass showroom wall" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-tag">Flagship</span>
+        <h3>The Meridian Showroom</h3>
+        <p>See the cars up close, choose the one you want and collect it from a
+        private handover bay.</p>
+        <ul class="mini-specs">
+          <li>View the cars before you book</li>
+          <li>Private handover bay</li>
+          <li>Secure parking for your car</li>
+        </ul>
+        <span class="card-link">View location <em>&rarr;</em></span>
+      </div>
+    </article>
+    <article class="card location-card" role="button" tabindex="0" data-location
+      data-title="The Longford Garage" data-tag="Performance"
+      data-img="assets/img/collection.jpg"
+      data-detail="Home to our performance cars. Collections here include a longer walk-through covering drive modes, launch control and what to expect from the car on the road, so your first few kilometres feel comfortable."
+      data-specs="Performance car collection|Extended driver walk-through|Suggested driving routes|Weekend collection|Delivery trailers based on site">
+      <div class="card-media"><img src="assets/img/collection.jpg" alt="A garage lined with sports cars" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-tag">Performance</span>
+        <h3>The Longford Garage</h3>
+        <p>Home to our performance cars, with a longer walk-through before you
+        take the keys.</p>
+        <ul class="mini-specs">
+          <li>Performance car collection</li>
+          <li>Extended driver walk-through</li>
+          <li>Suggested driving routes</li>
+        </ul>
+        <span class="card-link">View location <em>&rarr;</em></span>
+      </div>
+    </article>
+    <article class="card location-card" role="button" tabindex="0" data-location
+      data-title="The Quayside Studio" data-tag="Events &amp; business"
+      data-img="assets/img/showroom.jpg"
+      data-detail="Where we plan weddings, film shoots, brand days and company travel. Meet your coordinator, compare cars side by side, and arrange chauffeurs, timings and delivery in one visit."
+      data-specs="Wedding and event planning|Chauffeur bookings|Film and photo shoots|Several cars on one booking|Business accounts">
+      <div class="card-media"><img src="assets/img/showroom.jpg" alt="A red sedan on the floor of a modern showroom" loading="lazy"></div>
+      <div class="card-body">
+        <span class="card-tag">Events &amp; business</span>
+        <h3>The Quayside Studio</h3>
+        <p>Plan cars for a wedding, shoot or company event with one coordinator.</p>
+        <ul class="mini-specs">
+          <li>Wedding and event planning</li>
+          <li>Chauffeur bookings</li>
+          <li>Several cars on one booking</li>
+        </ul>
+        <span class="card-link">View location <em>&rarr;</em></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════ COVER ══════════ -->
+<section class="section" id="cover">
+  <div class="section-head">
+    <p class="eyebrow">Cover</p>
+    <h2>Know the terms before you take the keys.</h2>
+  </div>
+  <div class="trust-band" id="trustBand">
+    <div class="trust-photos">
+      <img class="on" src="assets/img/detailing.jpg" alt="Performance cars under studio lighting in a detailing workshop" loading="lazy">
+      <img src="assets/img/workshop-profile.webp" alt="Black four-door coupe seen side-on, lit from above" style="object-position: 50% 100%" loading="lazy">
+      <img src="assets/img/workshop-headlights.webp" alt="Low supercar facing forward in the dark with its headlights on" style="object-position: 50% 100%" loading="lazy">
+      <img src="assets/img/workshop-studio.webp" alt="Black grand tourer in a dark studio" style="object-position: 50% 61%" loading="lazy">
+    </div>
     <div class="trust-band-caption">
-      <span>The Atelier</span>
-      <p>Factory-trained specialists, studio lighting, and a photographed record of every pass.</p>
+      <div class="trust-slides" aria-live="polite">
+        <div class="trust-slide on">
+          <h3>The Workshop</h3>
+          <p>Every car is inspected, detailed and photographed here before it goes out.</p>
+          <ul><li>Tyres, brakes and fluids checked</li><li>Hand-washed inside and out</li><li>Full tank at handover</li></ul>
+        </div>
+        <div class="trust-slide">
+          <h3>Condition photos</h3>
+          <p>We walk around the car with you at handover and photograph it from every side.</p>
+          <ul><li>Existing marks are on record before you drive</li><li>The same photos are taken on return</li><li>You get a copy of both sets</li></ul>
+        </div>
+        <div class="trust-slide">
+          <h3>Bond and costs</h3>
+          <p>Your quote lists every cost before you commit, so the final bill holds no surprises.</p>
+          <ul><li>Bond amount for your chosen car</li><li>Included kilometres and the extra-kilometre rate</li><li>Bond released once the car is back and checked</li></ul>
+        </div>
+        <div class="trust-slide">
+          <h3>If something goes wrong</h3>
+          <p>Comprehensive cover comes with every hire. If anything happens on the road, call us first.</p>
+          <ul><li>Your excess is shown before you pay</li><li>We’ll talk you through what to do next</li><li>Extra drivers are covered once added</li></ul>
+        </div>
+      </div>
+      <div class="trust-more">
+        <span id="trustCount">1 of 4</span>
+        <button class="btn btn-gold" id="trustNext" type="button">More information</button>
+      </div>
     </div>
   </div>
   <div class="trust-row">
-    <div class="trust-item"><b>Insurance-backed</b><p>Named-peril coverage while in
-    our care, underwritten by specialist collector-vehicle insurers.</p></div>
-    <div class="trust-item"><b>No black box</b><p>Every touchpoint — detail, tender
-    check, movement — is timestamped, photographed and visible to you.</p></div>
-    <div class="trust-item"><b>Vetted hands</b><p>Factory-trained technicians and
-    certified exotic specialists only. No general staff ever touch a vehicle.</p></div>
-    <div class="trust-item"><b>Audited security</b><p>Independently audited access
-    control, monitored alarms and Class A perimeter security.</p></div>
+    <div class="trust-item"><b>Cover included</b><p>Every hire includes comprehensive
+    cover. You’ll see the excess for your car before you pay.</p></div>
+    <div class="trust-item"><b>Clear costs</b><p>The bond, included kilometres and
+    extra-kilometre rate are all set out in your quote.</p></div>
+    <div class="trust-item"><b>Condition on record</b><p>We photograph the car with you
+    at handover and again on return, so there’s nothing to argue about.</p></div>
+    <div class="trust-item"><b>Who can drive</b><p>Drivers need to be 25 or over with a
+    full, current licence. Extra drivers can be added.</p></div>
   </div>
 </section>
 
-<!-- ══════════ CONSULTATION ══════════ -->
-<section class="section consult" id="consult">
-  <div class="consult-inner">
-    <div class="consult-copy">
-      <p class="eyebrow">Begin</p>
-      <h2>Request a private consultation.</h2>
-      <p class="section-sub">Tell us about the vehicle and what it needs. A member
-      of the account team will respond within one business day.</p>
-      <p class="consult-note">Prefer to speak? <b>+61 (0) 2 8000 0000</b><br>
+<!-- ══════════ BOOKING ══════════ -->
+<section class="section booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-copy">
+      <p class="eyebrow">Book</p>
+      <h2>Choose your car and dates.</h2>
+      <p class="section-sub">Send us a request and we’ll confirm availability, the bond
+      and your final price within one business day. Nothing is charged until you accept.</p>
+      <p class="booking-note">Prefer to speak? <b>+61 (0) 2 8000 0000</b><br>
       concierge@apexvault.example</p>
     </div>
-    <form class="consult-form" id="consultForm" novalidate>
+    <form class="booking-form" id="bookingForm" novalidate>
       <div class="field-row">
         <label>Full name<input type="text" name="name" autocomplete="name" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
       </div>
       <div class="field-row">
-        <label>Vehicle(s)<input type="text" name="vehicle" placeholder="e.g. 2021 McLaren 765LT" required></label>
-        <label>Interest
-          <select name="interest">
-            <option>Storage — single vehicle</option>
-            <option>Storage — collection</option>
-            <option>Transport only</option>
-            <option>Dealer / auction overflow</option>
+        <label>Car
+          <select name="car"><option value="">Help me choose</option></select>
+        </label>
+        <label>Collect from
+          <select name="handover">
+            <option>The Meridian Showroom</option>
+            <option>The Longford Garage</option>
+            <option>The Quayside Studio</option>
+            <option>Deliver it to me</option>
           </select>
         </label>
       </div>
-      <label>Timeline &amp; requirements<textarea name="notes" rows="4" placeholder="When do you need storage, and is there anything we should know?"></textarea></label>
-      <button class="btn btn-gold" type="submit">Submit Request</button>
-      <p class="form-done" id="formDone" hidden>Thank you — your request has been received. The account team will be in touch within one business day.</p>
+      <div class="field-row">
+        <label>Collect on<input type="date" name="from" required></label>
+        <label>Return on<input type="date" name="to" required></label>
+      </div>
+      <label>Anything else?<textarea name="notes" rows="3" placeholder="Delivery address, extra drivers, or what the occasion is"></textarea></label>
+      <p class="estimate" id="estimate" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Request booking</button>
+      <p class="form-done" id="formDone" hidden>Thank you, we have your request. We’ll confirm availability and your final price within one business day.</p>
     </form>
   </div>
 </section>
 
-<!-- ══════════ FACILITY MODAL ══════════ -->
-<div class="modal" id="facilityModal" hidden>
+<!-- ══════════ LOCATION MODAL ══════════ -->
+<div class="modal" id="locationModal" hidden>
   <div class="modal-overlay" data-close></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
@@ -322,7 +376,7 @@
       <h3 id="modalTitle"></h3>
       <p id="modalDetail"></p>
       <ul class="mini-specs" id="modalSpecs"></ul>
-      <button class="btn btn-gold" type="button" id="modalCta">Request a Consultation</button>
+      <button class="btn btn-gold" type="button" id="modalCta">Collect from here</button>
     </div>
   </div>
 </div>
@@ -330,21 +384,45 @@
 <footer class="footer">
   <div>
     <a class="nav-logo" href="#top">APEX<span>VAULT</span></a>
-    <p>Museum-grade custody for extraordinary machines.</p>
+    <p>Exotic and luxury car hire.</p>
   </div>
+  <!-- Placeholder reviews. Swap in real customer reviews, then remove the "Sample" tags and the note. -->
+  <section class="reviews" aria-labelledby="reviewsTitle">
+    <div class="reviews-head">
+      <h2 id="reviewsTitle">From the driver’s seat</h2>
+      <p>Sample reviews, to be replaced with real customers’ words.</p>
+    </div>
+    <div class="review-grid">
+      <figure class="review">
+        <div class="review-top"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-sample">Sample</span></div>
+        <blockquote>The handover took twenty minutes and covered everything I’d have been too embarrassed to ask. By the first corner I felt at home in it.</blockquote>
+        <figcaption><b>Porsche 911 GT3 RS</b>Weekend Escape</figcaption>
+      </figure>
+      <figure class="review">
+        <div class="review-top"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-sample">Sample</span></div>
+        <blockquote>They brought it to the hotel, spotless and with a full tank. Dropping it back was just as easy.</blockquote>
+        <figcaption><b>Mercedes-Maybach S&nbsp;680</b>Events &amp; Chauffeur</figcaption>
+      </figure>
+      <figure class="review">
+        <div class="review-top"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span class="review-sample">Sample</span></div>
+        <blockquote>The price I was quoted was the price I paid. We took the long way home both days.</blockquote>
+        <figcaption><b>Toyota GR Supra 3.0</b>Day Hire</figcaption>
+      </figure>
+    </div>
+  </section>
   <div class="footer-links">
-    <a href="#facilities">Facilities</a>
-    <a href="#membership">Membership</a>
-    <a href="#trust">Trust &amp; Insurance</a>
-    <a href="#consult">Consultation</a>
+    <a href="#fleet">The Cars</a>
+    <a href="#rates">Ways to Hire</a>
+    <a href="#locations">Locations</a>
+    <a href="#cover">Cover</a>
+    <a href="#booking">Book</a>
   </div>
-  <p class="footer-fine">© 2026 Apex Vault Pty Ltd. Members only. All storage subject to
-  facility terms and insurance conditions. Concept site.<br>
-  3D model: <a href="https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792" target="_blank" rel="noopener nofollow">&ldquo;Porsche 911 GT3&rdquo;</a>
-  by ChevroletSS on <a href="https://sketchfab.com" target="_blank" rel="noopener nofollow">Sketchfab</a>,
-  licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener nofollow">CC Attribution 4.0</a>.</p>
+  <p class="footer-fine">© 2026 Apex Vault Pty Ltd. All hires subject to the rental agreement,
+  a licence check and a security bond. Concept site; rates are indicative.<br>
+  3D models via Sketchfab, optimised for web — <a href="https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792" target="_blank" rel="noopener nofollow">Porsche 911 GT3</a> by ChevroletSS, <a href="https://sketchfab.com/3d-models/2021-bmw-m4-competition-d3f07b471d9f4a2c9a2acf79d88a3645" target="_blank" rel="noopener nofollow">2021 BMW M4 Competition</a> by Ricy (via <a href="https://sketchfab.com/3d-models/21-m4-comp-mk-3-1cf4ab62c774491f8a9a23d8d6139fa4" target="_blank" rel="noopener nofollow">CloudHubOmniTeam</a>), <a href="https://sketchfab.com/3d-models/mercedes-benz-maybach-2022-979f37a878f04b2a8d888b62ea6027e9" target="_blank" rel="noopener nofollow">Mercedes-Benz Maybach 2022</a> by Mpgs Studios and <a href="https://sketchfab.com/3d-models/toyota-gr-supra-9231f2d5e71a43dd87603dc0b339d99d" target="_blank" rel="noopener nofollow">Toyota GR Supra</a> by thelightning, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener nofollow">CC BY 4.0</a>;
+  <a href="https://sketchfab.com/3d-models/2021-audi-r8-green-hell-edition-8ab3e0f5f18b46508fd9caefbf0f9b33" target="_blank" rel="noopener nofollow">2021 Audi R8 Green Hell Edition</a> and <a href="https://sketchfab.com/3d-models/2019-mercedes-benz-c63-s-amg-coupe-07f1e84892384aa08891b1f4cf266dd0" target="_blank" rel="noopener nofollow">2019 Mercedes-Benz C63 S AMG Coupe</a> by Ddiaz Design, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener nofollow">CC BY-NC-SA 4.0</a>.</p>
 </footer>
 
-<script type="module" src="main.js?v=3"></script>
+<script type="module" src="main.js?v=17"></script>
 </body>
 </html>

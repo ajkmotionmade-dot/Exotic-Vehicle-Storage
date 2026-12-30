@@ -12,7 +12,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overscroll-behavior-x: none; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -98,7 +98,8 @@ b { font-weight: 600; }
 @media (max-width: 860px) { .nav-links { display: none; } }
 
 /* ── Story / 3D ── */
-.story { height: 760vh; position: relative; }
+.story { height: 840vh; position: relative; } /* last 80vh holds on the car selector */
+.fleet-anchor { position: absolute; top: calc(100% - 140vh); }
 .story-sticky {
   position: sticky;
   top: 0;
@@ -123,9 +124,21 @@ b { font-weight: 600; }
   pointer-events: none;
   will-change: opacity, transform;
 }
+/* feathered scrim so copy stays legible over the bright car (blur = no visible box edge) */
+.frame-card::before {
+  content: "";
+  position: absolute;
+  inset: -1.4rem -1.8rem;
+  z-index: -1;
+  border-radius: 40px;
+  background: rgba(6, 6, 8, 0.8);
+  filter: blur(26px);
+  pointer-events: none;
+}
 .frame-card.on { pointer-events: auto; }
-.frame-card h2 { margin-bottom: 0.9rem; }
-.frame-card p { color: var(--ink-dim); font-size: 0.95rem; }
+.frame-card h2 { margin-bottom: 0.9rem; text-shadow: 0 2px 24px rgba(0,0,0,0.8); }
+.frame-card p { color: #c8c4ba; font-size: 0.95rem; text-shadow: 0 1px 12px rgba(0,0,0,0.85); }
+.frame-card .frame-num { text-shadow: 0 1px 10px rgba(0,0,0,0.8); }
 .frame-num {
   font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase;
   color: var(--gold); font-weight: 600; margin-bottom: 1rem;
@@ -153,11 +166,100 @@ b { font-weight: 600; }
 }
 @keyframes cue { 0%,100% { transform: scaleY(0.4); opacity:.4 } 50% { transform: scaleY(1); opacity:1 } }
 
-.frame-outro {
-  left: 50%; top: 50%; translate: -50% -50%;
-  text-align: center; max-width: 560px;
+/* car selector */
+.story-sticky { touch-action: pan-y; }
+.story-sticky.dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+body.car-open { overflow: hidden; }
+body.car-open .story-sticky { touch-action: none; cursor: grab; }
+body.car-open .story-sticky.dragging { cursor: grabbing; }
+body.car-open .rail { opacity: 0; pointer-events: none; }
+.selector-nav {
+  position: absolute; z-index: 6; left: 62%; bottom: clamp(2rem, 9vh, 5.5rem); translate: -50% 0;
+  display: flex; gap: 1rem; opacity: 0; pointer-events: none; transition: opacity .5s;
 }
-.frame-outro .lede { margin: 0.8rem 0 2rem; }
+.selector-nav.on { opacity: 1; pointer-events: auto; }
+.selector-nav button {
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: var(--gold);
+  background: rgba(8, 8, 10, 0.7); border: 1px solid rgba(200, 164, 92, .55);
+  transition: background .3s, color .3s;
+}
+.selector-nav button:hover { background: var(--gold); color: var(--bg); }
+.selector-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.selector-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+/* car facts + 360° detail panel */
+.car-info, .car-detail {
+  position: absolute; z-index: 7; left: clamp(1.2rem, 5vw, 5.5rem); top: calc(50% + 2.4rem); translate: 0 -50%;
+  opacity: 0; pointer-events: none; transition: opacity .5s;
+}
+.car-info { width: min(300px, 27vw); }
+.car-info h2, .car-detail h2 { font-variant-numeric: lining-nums; text-wrap: balance; }
+.car-info.on, .car-detail.on { opacity: 1; pointer-events: auto; }
+.car-info::before {
+  content: ""; position: absolute; inset: -1.4rem -1.2rem; z-index: -1; border-radius: 40px;
+  background: rgba(6, 6, 8, 0.8); filter: blur(26px); pointer-events: none;
+}
+.car-info > * { transition: opacity .25s, transform .25s; }
+.car-info.swapping > :not(.btn) { opacity: 0; transform: translateY(8px); }
+.car-info h2 { font-size: clamp(1.8rem, 2.9vw, 2.7rem); min-height: 2.16em; display: flex; align-items: flex-end; }
+.car-stats { margin: 1.2rem 0 1.7rem; border-top: 1px solid var(--line); }
+.car-stats div, .detail-specs div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.62rem 0; border-bottom: 1px solid var(--line); font-size: 0.85rem;
+}
+.car-stats dt, .detail-specs dt { color: #b3aea3; white-space: nowrap; }
+.car-stats dd, .detail-specs dd { color: var(--ink); font-weight: 500; text-align: right; }
+.info-rate { margin: -0.6rem 0 1.2rem; font-size: 0.9rem; color: #c8c4ba; }
+.info-rate b { color: var(--gold); font-size: 1.25rem; font-weight: 600; margin: 0 0.15rem; }
+.car-info .btn { padding-inline: 1.3rem; letter-spacing: 0.12em; white-space: nowrap; }
+
+.car-detail {
+  width: min(370px, 34vw); max-height: calc(100vh - 6.8rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.1rem 1.5rem 1.2rem; cursor: auto;
+  background: rgba(10, 10, 13, 0.86); border: 1px solid rgba(200, 164, 92, .3);
+}
+.car-detail h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.detail-back {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem -0.3rem; padding: 0.4rem 0.6rem 0.4rem 0.3rem;
+  background: none; border: 0; color: var(--ink); font: 500 0.85rem var(--sans); cursor: pointer;
+}
+.detail-back:hover { color: var(--gold); }
+.detail-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.car-info button:focus-visible, .car-detail button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.car-detail .frame-num { margin-bottom: 0.4rem; }
+.detail-about { color: #c8c4ba; font-size: 0.88rem; line-height: 1.55; margin: 0.5rem 0 0.8rem; }
+.detail-specs { border-top: 1px solid var(--line); }
+.detail-specs div { padding: 0.36rem 0; }
+.detail-prices { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; margin: 0.8rem 0 1rem; }
+.detail-prices span { display: block; font-size: 0.78rem; color: #b3aea3; }
+.detail-prices b { color: var(--gold); font-size: 1.02rem; }
+.car-detail .btn { width: 100%; text-align: center; }
+.detail-note { margin-top: 0.7rem; font-size: 0.72rem; line-height: 1.5; color: var(--ink-dim); }
+.drag-hint {
+  position: absolute; z-index: 6; left: 67%; bottom: 2.4rem; translate: -50% 0; white-space: nowrap;
+  font-size: 0.82rem; color: var(--ink); text-shadow: 0 0 10px #000, 0 0 4px #000; opacity: 0; pointer-events: none; transition: opacity .6s;
+}
+@media (hover: none), (max-width: 860px) { .drag-hint span { display: none; } }
+body.car-open .drag-hint { opacity: 1; }
+
+@media (max-width: 860px) {
+  .selector-nav { left: 0; right: 0; bottom: auto; top: 35%; translate: 0 -50%; justify-content: space-between; padding: 0 0.8rem; pointer-events: none !important; }
+  .selector-nav.on button { pointer-events: auto; }
+  .selector-nav button { width: 44px; height: 44px; }
+  .car-info { width: auto; left: 1.2rem; right: 1.2rem; top: auto; bottom: 2.5vh; translate: none; }
+  .car-info h2 { min-height: 0; font-size: 1.8rem; }
+  .car-info .frame-num { margin-bottom: 0.4rem; }
+  .car-stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; margin: 0.8rem 0 1.1rem; }
+  .car-stats div { flex-direction: column; gap: 0; padding: 0.45rem 0; }
+  .car-stats dd { text-align: left; }
+  .info-rate { margin: -0.4rem 0 0.8rem; }
+  .car-info .btn { width: 100%; text-align: center; }
+  .car-detail { width: auto; left: 0; right: 0; top: auto; bottom: 0; translate: none; max-height: 48vh; padding: 1rem 1.2rem 1.4rem; border-width: 1px 0 0; }
+  .detail-back { margin-bottom: 0.5rem; min-height: 40px; }
+  .drag-hint { left: 50%; bottom: calc(48vh + 0.8rem); }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .spec-list { list-style: none; margin-top: 1.6rem; border-top: 1px solid var(--line); }
 .spec-list li {
@@ -165,8 +267,8 @@ b { font-weight: 600; }
   padding: 0.7rem 0; border-bottom: 1px solid var(--line);
   font-size: 0.85rem;
 }
-.spec-list b { color: var(--gold); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
-.spec-list i { font-style: normal; color: var(--ink-dim); text-align: right; }
+.spec-list b { color: var(--gold); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; text-shadow: 0 1px 10px rgba(0,0,0,0.85); }
+.spec-list i { font-style: normal; color: #cac6bc; text-align: right; text-shadow: 0 1px 10px rgba(0,0,0,0.85); }
 
 /* progress rail */
 .rail {
@@ -221,7 +323,8 @@ b { font-weight: 600; }
 .tier { display: flex; flex-direction: column; }
 .tier .btn { margin-top: auto; text-align: center; }
 .tier.featured { border-color: rgba(200,164,92,.55); background: linear-gradient(160deg, rgba(200,164,92,.08), rgba(200,164,92,.015)); }
-.price { font-family: var(--serif); font-size: 2rem; color: var(--ink); margin: 0.4rem 0 1.4rem; }
+.tier .price { font-family: var(--serif); font-size: 2rem; color: var(--ink); margin: 0.4rem 0 1.4rem; }
+.price b { font-weight: inherit; }
 .price span { font-family: var(--sans); font-size: 0.75rem; color: var(--ink-dim); margin-left: 0.5rem; }
 .tier-list { list-style: none; margin-bottom: 2rem; }
 .tier-list li {
@@ -238,20 +341,20 @@ b { font-weight: 600; }
 .trust-item b::before { content: ""; display: block; width: 34px; height: 1px; background: var(--gold); margin-bottom: 1rem; }
 .trust-item p { color: var(--ink-dim); font-size: 0.88rem; }
 
-/* consult */
-.consult { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.consult-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-@media (max-width: 960px) { .consult-inner { grid-template-columns: 1fr; } }
-.consult-note { margin-top: 2.2rem; color: var(--ink-dim); font-size: 0.9rem; }
-.consult-note b { color: var(--ink); }
+/* booking */
+.booking { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.booking-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+@media (max-width: 960px) { .booking-inner { grid-template-columns: 1fr; } }
+.booking-note { margin-top: 2.2rem; color: var(--ink-dim); font-size: 0.9rem; }
+.booking-note b { color: var(--ink); }
 
-.consult-form label {
+.booking-form label {
   display: block; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
   color: var(--ink-dim); margin-bottom: 1.1rem; font-weight: 600;
 }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
-.consult-form input, .consult-form select, .consult-form textarea {
+.booking-form input, .booking-form select, .booking-form textarea {
   display: block; width: 100%; margin-top: 0.5rem;
   background: rgba(255,255,255,0.03);
   border: 1px solid var(--line);
@@ -259,9 +362,12 @@ b { font-weight: 600; }
   padding: 0.8rem 0.9rem; outline: none; transition: border-color .3s;
   border-radius: 0;
 }
-.consult-form input:focus, .consult-form select:focus, .consult-form textarea:focus { border-color: var(--gold); }
-.consult-form textarea { resize: vertical; }
-.consult-form .btn { margin-top: 0.4rem; }
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus { border-color: var(--gold); }
+.booking-form { color-scheme: dark; }
+.booking-form textarea { resize: vertical; }
+.estimate { margin: 0.2rem 0 1.3rem; font-size: 0.92rem; color: #c8c4ba; }
+.estimate b { color: var(--gold); font-size: 1.15rem; font-weight: 600; }
+.booking-form .btn { margin-top: 0.4rem; }
 .form-done { margin-top: 1.4rem; color: var(--gold); font-size: 0.92rem; }
 
 /* footer */
@@ -275,8 +381,8 @@ b { font-weight: 600; }
 .footer-links a:hover { color: var(--gold); }
 .footer-fine { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 1.6rem; font-size: 0.72rem !important; }
 
-/* facility cards (clickable, with photography) */
-.facility-card {
+/* location cards (clickable, with photography) */
+.location-card {
   display: flex; flex-direction: column;
   padding: 0; overflow: hidden;
   text-align: left; font: inherit; color: inherit; cursor: pointer;
@@ -288,7 +394,7 @@ b { font-weight: 600; }
   filter: saturate(0.92) contrast(1.03) brightness(0.92);
   transition: transform 0.7s ease, filter 0.5s ease;
 }
-.facility-card:hover .card-media img { transform: scale(1.06); filter: saturate(1) contrast(1.05) brightness(1); }
+.location-card:hover .card-media img { transform: scale(1.06); filter: saturate(1) contrast(1.05) brightness(1); }
 .card-body { padding: 1.9rem 1.7rem 2rem; display: flex; flex-direction: column; flex: 1; }
 .card-link {
   margin-top: auto; padding-top: 1.3rem;
@@ -296,41 +402,74 @@ b { font-weight: 600; }
   font-weight: 600; display: flex; align-items: center; gap: 0.55rem;
 }
 .card-link em { font-style: normal; transition: transform 0.3s ease; }
-.facility-card:hover .card-link em { transform: translateX(6px); }
-.facility-card:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+.location-card:hover .card-link em { transform: translateX(6px); }
+.location-card:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
 
 /* trust image band */
 .trust-band {
   position: relative; margin-bottom: 3.5rem; overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line); background: #050506;
 }
-.trust-band img {
-  width: 100%; height: clamp(240px, 40vw, 440px); object-fit: cover; display: block;
-  filter: brightness(0.78) saturate(0.9);
+.trust-photos { position: relative; height: clamp(440px, 42vw, 560px); }
+.trust-photos img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .8s ease;
 }
+.trust-photos img.on { opacity: 1; }
+.trust-photos img:first-child { filter: brightness(0.78) saturate(0.9); }
 .trust-band-caption {
   position: absolute; left: 0; bottom: 0; width: 100%;
-  padding: 2.2rem clamp(1.5rem, 4vw, 3rem);
-  background: linear-gradient(to top, rgba(8, 8, 10, 0.9), transparent);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem;
+  padding: 7rem clamp(1.5rem, 4vw, 3rem) 2.2rem;
+  background: linear-gradient(to top, rgba(6, 6, 8, 0.95) 25%, rgba(6, 6, 8, 0.7) 62%, transparent);
 }
-.trust-band-caption span {
-  display: block; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 1.9rem);
-  color: var(--ink); margin-bottom: 0.3rem;
+/* every slide shares one grid cell, so the button never moves between presses */
+.trust-slides { display: grid; max-width: 520px; }
+.trust-slide { grid-area: 1 / 1; align-self: end; opacity: 0; visibility: hidden; }
+.trust-slide.on { opacity: 1; visibility: visible; transition: opacity .5s; } /* only the incoming text fades, so two never overlap */
+.trust-slide h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.4rem; }
+.trust-slide p { color: #d3cfc5; font-size: 0.95rem; text-wrap: pretty; }
+.trust-slide ul { list-style: none; margin-top: 0.8rem; }
+.trust-slide li { color: #d3cfc5; font-size: 0.86rem; padding: 0.16rem 0 0.16rem 1.1rem; position: relative; }
+.trust-slide li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 0.6rem; height: 1px; background: var(--gold); }
+.trust-more { display: flex; align-items: center; gap: 1.2rem; flex-shrink: 0; }
+.trust-more span { color: #d3cfc5; font-size: 0.85rem; white-space: nowrap; }
+.trust-more .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .trust-photos { height: 62vw; min-height: 230px; }
+  .trust-band-caption { position: static; flex-direction: column; align-items: stretch; gap: 1.4rem; padding: 1.4rem 1.3rem 1.5rem; background: none; }
+  .trust-slide { align-self: start; }
+  .trust-more { justify-content: space-between; }
 }
-.trust-band-caption p { color: var(--ink-dim); font-size: 0.9rem; max-width: 460px; }
 
-/* consult background image */
-.consult { position: relative; overflow: hidden; }
-.consult::before {
+/* reviews, in the footer */
+.reviews { flex: 1 1 680px; max-width: 920px; }
+.reviews-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1.5rem; margin-bottom: 1.2rem; }
+.reviews-head h2 { font-size: 1.6rem; }
+.reviews-head p { margin: 0; font-size: 0.8rem; }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.review { display: flex; flex-direction: column; padding: 1.3rem 1.3rem 1.2rem; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); }
+.review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+.stars { color: var(--gold); letter-spacing: 0.14em; font-size: 0.95rem; }
+.review-sample { font-size: 0.72rem; color: #b3aea3; border: 1px solid var(--line); padding: 0.1rem 0.5rem; }
+.review blockquote { color: var(--ink); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.1rem; }
+.review figcaption { margin-top: auto; font-size: 0.78rem; color: #b3aea3; }
+.review figcaption b { display: block; color: var(--gold); font-weight: 500; }
+@media (max-width: 1180px) { .reviews { order: -1; flex-basis: 100%; max-width: none; } }
+@media (max-width: 760px) { .review-grid { grid-template-columns: 1fr; } }
+
+/* booking background image */
+.booking { position: relative; overflow: hidden; }
+.booking::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(105deg, rgba(13, 13, 17, 0.94) 34%, rgba(13, 13, 17, 0.62) 100%),
     url(assets/img/facility-exterior.jpg) center / cover no-repeat;
   filter: grayscale(0.3);
 }
-.consult-inner { position: relative; z-index: 1; }
+.booking-inner { position: relative; z-index: 1; }
 
-/* facility modal */
+/* location modal */
 .modal { position: fixed; inset: 0; z-index: 100; }
 .modal:not([hidden]) { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
 .modal-overlay {
@@ -362,5 +501,9 @@ body.modal-open { overflow: hidden; }
 @keyframes modalRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 /* reveal on scroll */
-.section-head, .card, .trust-item, .consult-inner { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.section-head, .card, .trust-item, .booking-inner { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
 .revealed { opacity: 1 !important; transform: none !important; }
+
+/* tags hug their text; headings don't leave one word on a line */
+.card-tag { align-self: flex-start; width: fit-content; }
+.section-head h2, .frame-card h2, .booking-copy h2 { text-wrap: balance; }
