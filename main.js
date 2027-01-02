@@ -710,7 +710,7 @@ const VIEW_CENTRE = new THREE.Vector3(0, 0.62, 0);
 function updateFrames(f, t) {
   // camera along keyframes
   const i = Math.min(FRAMES - 2, Math.floor(f));
-  const k = ease(clamp01(f - i));
+  const k = ease(clamp01((f - i - 0.24) / 0.52)); // hold camera on each text chapter, then glide
   const a = KF[i], b = KF[i + 1];
   camPos.set(lerp(a.pos[0], b.pos[0], k), lerp(a.pos[1], b.pos[1], k), lerp(a.pos[2], b.pos[2], k));
   camLook.set(lerp(a.look[0], b.look[0], k), lerp(a.look[1], b.look[1], k), lerp(a.look[2], b.look[2], k));
@@ -852,7 +852,9 @@ function updateFrames(f, t) {
   // HTML cards
   cards.forEach((card) => {
     const idx = Number(card.dataset.frame);
-    const ci = intensity(f, idx);
+    const distance = Math.abs(f - idx);
+    // Hold copy at full opacity through most of each chapter; reserve only the edge for transition.
+    const ci = 1 - ease(clamp01((distance - 0.36) / 0.19));
     card.style.opacity = ci;
     card.style.transform = `translateY(${(1 - ci) * 26}px)`;
     card.classList.toggle("on", ci > 0.5);
