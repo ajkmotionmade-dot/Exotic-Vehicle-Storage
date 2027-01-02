@@ -17,8 +17,18 @@
   }
 }
 </script>
-</head>
-<body>
+<style>
+/* Static-first preview: content remains visible on browsers with no WebGL, reduced motion or blocked CDN. */
+.mobile-nav{display:none}.mobile-nav summary{cursor:pointer;color:var(--gold);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em}.mobile-nav nav{background:#111114;position:absolute;right:1rem;top:4rem;border:1px solid var(--line);display:grid;min-width:180px;padding:1rem;gap:.8rem}.mobile-nav a{padding:.4rem}
+.story{height:680vh}.photo-backdrop{display:none}.fleet-grid-section{scroll-margin-top:70px}.fleet-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1200px;margin:0 auto}.fleet-card{min-height:280px;position:relative;border:1px solid var(--line);padding:1.8rem;background:linear-gradient(135deg,#1b1a1c,#0b0b0d);display:flex;flex-direction:column;justify-content:space-between}.fleet-card-index{font-size:.7rem;letter-spacing:.25em;color:var(--gold);margin-bottom:1.3rem}.fleet-card h3{font-size:2rem;margin:.35rem 0;color:var(--ink)}.fleet-card p{font-size:.86rem;margin:.3rem 0}.fleet-card .fleet-rate{font-size:1.35rem;color:var(--gold);padding:.4rem 0}.fleet-rate small{font-size:.7rem;color:var(--ink-dim)}.fleet-desc{min-height:5em;line-height:1.5}.fleet-card .btn{display:inline-block;margin-top:1rem}.three-d-only{margin-top:1rem}
+.no-3d .three-d-only,.no-3d #scene,.no-3d .vignette,.no-3d .rail,.no-3d .selector-nav,.no-3d .car-info,.no-3d .car-detail,.no-3d .drag-hint,.no-3d .fleet-anchor{display:none!important}
+.no-3d .story{height:auto}.no-3d .story-sticky{position:relative;height:auto;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#151418;padding-bottom:1px}.no-3d .frame-card{position:relative!important;opacity:1!important;transform:none!important;translate:none!important;max-width:none!important;top:auto;left:auto;right:auto;pointer-events:auto!important;padding:clamp(2rem,6vw,6rem);min-height:470px;display:flex;flex-direction:column;justify-content:center;background-size:cover;background-position:center;isolation:isolate}
+.no-3d .frame-card:before{inset:0;border-radius:0;filter:none;background:linear-gradient(90deg,rgba(6,6,8,.94),rgba(6,6,8,.50));z-index:-1}.no-3d .frame-card p,.no-3d .frame-card .spec-list{max-width:550px}.no-3d .frame-hero{grid-column:1/-1;min-height:92vh;max-height:980px;background-image:url('assets/img/collection.jpg');padding-top:7rem}.no-3d .frame-hero:before{background:linear-gradient(90deg,rgba(6,6,8,.93) 0%,rgba(6,6,8,.74) 40%,rgba(6,6,8,.12) 100%)}.no-3d .frame-hero h1{max-width:740px}.no-3d .frame-card[data-frame="1"]{background-image:url('assets/img/vault-flagship.jpg')}.no-3d .frame-card[data-frame="2"]{background-image:url('assets/img/detailing.jpg')}.no-3d .frame-card[data-frame="3"]{background-image:url('assets/img/workshop-profile.webp')}.no-3d .frame-card[data-frame="4"]{background-image:url('assets/img/workshop-headlights.webp')}.no-3d .frame-card[data-frame="5"]{grid-column:1/-1;min-height:360px;background-image:url('assets/img/workshop-studio.webp')}.no-3d .scroll-cue{display:none}.no-3d .section-head,.no-3d .card,.no-3d .trust-item,.no-3d .booking-inner{opacity:1!important;transform:none!important}.no-3d .frame-card .spec-list{width:min(100%,500px)}
+@media(max-width:860px){.mobile-nav{display:block}.nav{gap:1rem}.nav-cta{font-size:.72rem;padding:.6rem .7rem}.nav-logo{letter-spacing:.15em}.story{height:640vh}.no-3d .story-sticky{grid-template-columns:1fr}.no-3d .frame-card{min-height:360px;padding:2rem}.no-3d .frame-hero{min-height:80svh;max-height:none;padding:7rem 1.5rem 2rem}.no-3d .frame-hero h1{font-size:clamp(3rem,11vw,5rem)}.fleet-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fleet-card{padding:1.2rem}.fleet-card h3{font-size:1.7rem}}
+@media(max-width:550px){.fleet-card-grid{grid-template-columns:1fr}.fleet-desc{min-height:0}.no-3d .frame-hero .lede{font-size:.92rem}.no-3d .frame-card[data-frame="5"]{min-height:320px}.mobile-nav nav{right:.5rem}.nav-logo{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="no-3d" id="top">
 
 <header class="nav" id="nav">
   <a class="nav-logo" href="#top">APEX<span>VAULT</span></a>
@@ -28,19 +38,20 @@
     <a href="#locations">Locations</a>
     <a href="#cover">Cover</a>
   </nav>
+  <details class="mobile-nav"><summary aria-label="Open navigation">Menu</summary><nav aria-label="Mobile navigation"><a href="#fleet">The Cars</a><a href="#rates">Ways to Hire</a><a href="#locations">Locations</a><a href="#cover">Cover</a></nav></details>
   <a class="btn btn-outline nav-cta" href="#booking">Book a Car</a>
 </header>
 
 <!-- ══════════ 3D SCROLL STORY ══════════ -->
 <section class="story" id="story">
-  <span class="fleet-anchor" id="fleet"></span>
+  <span class="fleet-anchor" id="immersive-fleet"></span>
   <div class="story-sticky">
-    <canvas id="scene"></canvas>
+    <canvas id="scene" aria-hidden="true"></canvas><div class="photo-backdrop" aria-hidden="true"></div>
     <div class="vignette"></div>
 
     <!-- Frame 0 · Hero -->
     <div class="frame-card frame-hero" data-frame="0">
-      <p class="eyebrow">Exotic &amp; luxury car hire</p>
+      <p class="eyebrow">Exotic &amp; luxury car hire · Design concept</p>
       <h1>Extraordinary<br>cars, yours for<br>the weekend.</h1>
       <p class="lede">Hire a Porsche GT3 RS, an Audi R8 or a chauffeur-worthy Maybach
       by the day, weekend or week. Collect it from us, or have it delivered to
@@ -84,12 +95,11 @@
       <p class="frame-num">03 — The Delivery</p>
       <h2>Delivered to Your Door</h2>
       <p>We bring the car to your home, hotel, airport or venue in an enclosed
-      trailer, and pick it up when you’re finished. Follow it on the way with
-      live tracking.</p>
+      trailer, and pick it up when you’re finished. Live tracking is a possible future feature, not active in this demo.</p>
       <ul class="spec-list">
         <li><b>Door-to-door</b><i>Home, hotel, airport or venue</i></li>
         <li><b>Enclosed</b><i>Arrives clean, with no added kilometres</i></li>
-        <li><b>Live GPS</b><i>See when it will reach you</i></li>
+        <li><b>Live GPS</b><i>Concept feature — not active</i></li>
       </ul>
     </div>
 
@@ -97,13 +107,11 @@
     <div class="frame-card frame-left" data-frame="4">
       <p class="frame-num">04 — The Booking</p>
       <h2>Your Hire, on Your Phone</h2>
-      <p>One dashboard for the whole hire. Upload your licence, see the car’s
-      condition photos from handover, check the kilometres you have left, and
-      ask for an extra day without making a call.</p>
+      <p>A proposed digital dashboard for the whole hire: licence verification, handover condition photos, kilometre allowance and extension requests. These are illustrative features.</p>
       <ul class="spec-list">
         <li><b>Licence</b><i>Verified before you arrive</i></li>
         <li><b>Photos</b><i>Condition recorded at handover</i></li>
-        <li><b>Kilometres</b><i>Used and remaining, live</i></li>
+        <li><b>Kilometres</b><i>Proposed tracking feature</i></li>
       </ul>
     </div>
 
@@ -156,6 +164,12 @@
   </div>
 </section>
 
+<section class="section fleet-grid-section" id="fleet"><div class="section-head"><p class="eyebrow">The collection</p><h2>Six extraordinary cars.</h2><p class="section-sub">Browse illustrative hire rates and select a car for your demo quote.</p><a class="btn btn-outline three-d-only" href="#immersive-fleet">Explore in 360°</a></div><div class="fleet-card-grid"><article class="fleet-card"><div class="fleet-card-index">01 / 2016</div><div class="fleet-card-info"><p class="eyebrow">Coupe · Rear-wheel drive</p><h3>Porsche 911 GT3 RS</h3><p>4.0L flat-six · 500 hp</p><p class="fleet-rate">A$1,950 <small>per day</small></p><p class="fleet-desc">The track-bred 911: a naturally aspirated flat-six that revs to 8,800 rpm, wrapped in lightweight, high-downforce bodywork.</p><a class="btn btn-outline fleet-choose" href="#booking" data-car="Porsche 911 GT3 RS">Choose this car</a></div></article>
+<article class="fleet-card"><div class="fleet-card-index">02 / 2021</div><div class="fleet-card-info"><p class="eyebrow">Coupe · quattro all-wheel drive</p><h3>Audi R8 Green Hell</h3><p>5.2L V10 · 611 hp</p><p class="fleet-rate">A$1,690 <small>per day</small></p><p class="fleet-desc">One of 50, built to mark the R8 LMS race car's five overall wins at the Nürburgring 24 Hours.</p><a class="btn btn-outline fleet-choose" href="#booking" data-car="Audi R8 Green Hell">Choose this car</a></div></article>
+<article class="fleet-card"><div class="fleet-card-index">03 / 2021</div><div class="fleet-card-info"><p class="eyebrow">Coupe · Rear-wheel drive</p><h3>Toyota GR Supra 3.0</h3><p>3.0L turbo inline-six · 382 hp</p><p class="fleet-rate">A$450 <small>per day</small></p><p class="fleet-desc">The fifth-generation Supra, in the year its turbocharged straight-six was lifted from 335 to 382 hp.</p><a class="btn btn-outline fleet-choose" href="#booking" data-car="Toyota GR Supra 3.0">Choose this car</a></div></article>
+<article class="fleet-card"><div class="fleet-card-index">04 / 2021</div><div class="fleet-card-info"><p class="eyebrow">Coupe · Rear-wheel drive</p><h3>BMW M4 Competition</h3><p>3.0L twin-turbo inline-six · 503 hp</p><p class="fleet-rate">A$650 <small>per day</small></p><p class="fleet-desc">The sharper M4. Top speed rises to 180 mph with the optional M Driver's Package.</p><a class="btn btn-outline fleet-choose" href="#booking" data-car="BMW M4 Competition">Choose this car</a></div></article>
+<article class="fleet-card"><div class="fleet-card-index">05 / 2022</div><div class="fleet-card-info"><p class="eyebrow">Sedan · All-wheel drive</p><h3>Mercedes-Maybach S 680</h3><p>6.0L twin-turbo V12 · 621 hp</p><p class="fleet-rate">A$1,500 <small>per day</small></p><p class="fleet-desc">The flagship S-Class: a twin-turbo V12 up front and a lounge in the back.</p><a class="btn btn-outline fleet-choose" href="#booking" data-car="Mercedes-Maybach S 680">Choose this car</a></div></article>
+<article class="fleet-card"><div class="fleet-card-index">06 / 2019</div><div class="fleet-card-info"><p class="eyebrow">Coupe · Rear-wheel drive</p><h3>Mercedes‑AMG C 63 S</h3><p>4.0L twin-turbo V8 · 503 hp</p><p class="fleet-rate">A$690 <small>per day</small></p><p class="fleet-desc">The final V8 generation of the C 63 coupe, with 503 hp sent to the rear wheels alone.</p><a class="btn btn-outline fleet-choose" href="#booking" data-car="Mercedes-AMG C 63 S">Choose this car</a></div></article></div></section>
 <!-- ══════════ WAYS TO HIRE ══════════ -->
 <section class="section" id="rates">
   <div class="section-head">
@@ -207,7 +221,7 @@
   <div class="section-head">
     <p class="eyebrow">Locations</p>
     <h2>Collect it here, or we’ll come to you.</h2>
-    <p class="section-sub">Each location has a private handover bay, secure parking for
+    <p class="section-sub">Illustrative showroom locations; no physical address or collection is available for this demo. Each concept location has a private handover bay, secure parking for
     your own car, and someone who knows the car you’re about to drive.</p>
   </div>
   <div class="card-grid three">
@@ -330,12 +344,10 @@
     <div class="booking-copy">
       <p class="eyebrow">Book</p>
       <h2>Choose your car and dates.</h2>
-      <p class="section-sub">Send us a request and we’ll confirm availability, the bond
-      and your final price within one business day. Nothing is charged until you accept.</p>
-      <p class="booking-note">Prefer to speak? <b>+61 (0) 2 8000 0000</b><br>
-      concierge@apexvault.example</p>
+      <p class="section-sub">Choose a vehicle, dates and collection option to preview an indicative quote. This is a fictional demonstration; no availability check, payment, or enquiry will be sent.</p>
+      <p class="booking-note">Use fictional test details only. Contact information and booking services are not active.</p>
     </div>
-    <form class="booking-form" id="bookingForm" novalidate>
+    <form class="booking-form" id="bookingForm" novalidate onsubmit="return false">
       <div class="field-row">
         <label>Full name<input type="text" name="name" autocomplete="name" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
@@ -357,10 +369,10 @@
         <label>Collect on<input type="date" name="from" required></label>
         <label>Return on<input type="date" name="to" required></label>
       </div>
-      <label>Anything else?<textarea name="notes" rows="3" placeholder="Delivery address, extra drivers, or what the occasion is"></textarea></label>
+      <label>Anything else?<textarea name="notes" rows="3" placeholder="Demo notes only — please do not enter real personal details"></textarea></label>
       <p class="estimate" id="estimate" aria-live="polite"></p>
-      <button class="btn btn-gold" type="submit">Request booking</button>
-      <p class="form-done" id="formDone" hidden>Thank you, we have your request. We’ll confirm availability and your final price within one business day.</p>
+      <button class="btn btn-gold" type="submit" disabled>Preview booking request</button>
+      <p class="form-done" id="formDone" hidden>Demo complete. Your booking request was simulated locally; nothing was sent, stored or charged.</p>
     </form>
   </div>
 </section>
@@ -390,7 +402,7 @@
   <section class="reviews" aria-labelledby="reviewsTitle">
     <div class="reviews-head">
       <h2 id="reviewsTitle">From the driver’s seat</h2>
-      <p>Sample reviews, to be replaced with real customers’ words.</p>
+      <p>Fictional examples shown only to illustrate a review layout; not actual customer reviews.</p>
     </div>
     <div class="review-grid">
       <figure class="review">
@@ -417,12 +429,155 @@
     <a href="#cover">Cover</a>
     <a href="#booking">Book</a>
   </div>
-  <p class="footer-fine">© 2026 Apex Vault Pty Ltd. All hires subject to the rental agreement,
-  a licence check and a security bond. Concept site; rates are indicative.<br>
+  <p class="footer-fine">APEX VAULT · Fictional design concept. All rates and terms are illustrative. Neither an active rental business nor a booking service.<br>
   3D models via Sketchfab, optimised for web — <a href="https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792" target="_blank" rel="noopener nofollow">Porsche 911 GT3</a> by ChevroletSS, <a href="https://sketchfab.com/3d-models/2021-bmw-m4-competition-d3f07b471d9f4a2c9a2acf79d88a3645" target="_blank" rel="noopener nofollow">2021 BMW M4 Competition</a> by Ricy (via <a href="https://sketchfab.com/3d-models/21-m4-comp-mk-3-1cf4ab62c774491f8a9a23d8d6139fa4" target="_blank" rel="noopener nofollow">CloudHubOmniTeam</a>), <a href="https://sketchfab.com/3d-models/mercedes-benz-maybach-2022-979f37a878f04b2a8d888b62ea6027e9" target="_blank" rel="noopener nofollow">Mercedes-Benz Maybach 2022</a> by Mpgs Studios and <a href="https://sketchfab.com/3d-models/toyota-gr-supra-9231f2d5e71a43dd87603dc0b339d99d" target="_blank" rel="noopener nofollow">Toyota GR Supra</a> by thelightning, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener nofollow">CC BY 4.0</a>;
   <a href="https://sketchfab.com/3d-models/2021-audi-r8-green-hell-edition-8ab3e0f5f18b46508fd9caefbf0f9b33" target="_blank" rel="noopener nofollow">2021 Audi R8 Green Hell Edition</a> and <a href="https://sketchfab.com/3d-models/2019-mercedes-benz-c63-s-amg-coupe-07f1e84892384aa08891b1f4cf266dd0" target="_blank" rel="noopener nofollow">2019 Mercedes-Benz C63 S AMG Coupe</a> by Ddiaz Design, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener nofollow">CC BY-NC-SA 4.0</a>.</p>
 </footer>
 
-<script type="module" src="main.js?v=17"></script>
+<script type="module">
+function fallbackInit(){const CARS=[{"name":"Porsche 911 GT3 RS","year":2016,"body":"Coupe","hp":500,"sprint":["0–60 mph","3.1 s"],"top":"193 mph","engine":"4.0L flat-six","torque":"338 lb-ft","gearbox":"7-speed PDK","drive":"Rear-wheel drive","day":1950,"about":"The track-bred 911: a naturally aspirated flat-six that revs to 8,800 rpm, wrapped in lightweight, high-downforce bodywork."},{"name":"Audi R8 Green Hell","year":2021,"body":"Coupe","hp":611,"sprint":["0–62 mph","3.1 s"],"top":"206 mph","engine":"5.2L V10","torque":"428 lb-ft","gearbox":"7-speed S tronic","drive":"quattro all-wheel drive","day":1690,"about":"One of 50, built to mark the R8 LMS race car's five overall wins at the Nürburgring 24 Hours.","file":"assets/cars/audi-r8.glb","length":4.74,"paint":2046506},{"name":"Toyota GR Supra 3.0","year":2021,"body":"Coupe","hp":382,"sprint":["0–60 mph","3.9 s"],"top":"155 mph","engine":"3.0L turbo inline-six","torque":"368 lb-ft","gearbox":"8-speed automatic","drive":"Rear-wheel drive","day":450,"about":"The fifth-generation Supra, in the year its turbocharged straight-six was lifted from 335 to 382 hp.","file":"assets/cars/toyota-supra.glb","length":4.69,"paint":7150106},{"name":"BMW M4 Competition","year":2021,"body":"Coupe","hp":503,"sprint":["0–60 mph","3.8 s"],"top":"155 mph","engine":"3.0L twin-turbo inline-six","torque":"479 lb-ft","gearbox":"8-speed automatic","drive":"Rear-wheel drive","day":650,"about":"The sharper M4. Top speed rises to 180 mph with the optional M Driver's Package.","file":"assets/cars/bmw-m4.glb","length":5.13,"paint":2051724,"shine":3},{"name":"Mercedes-Maybach S 680","year":2022,"body":"Sedan","hp":621,"sprint":["0–60 mph","4.4 s"],"top":"130 mph","engine":"6.0L twin-turbo V12","torque":"664 lb-ft","gearbox":"9-speed automatic","drive":"All-wheel drive","day":1500,"about":"The flagship S-Class: a twin-turbo V12 up front and a lounge in the back.","file":"assets/cars/mercedes-maybach.glb?v=2","length":5.6,"paint":4854816,"shine":3,"flip":true},{"name":"Mercedes‑AMG C 63 S","year":2019,"body":"Coupe","hp":503,"sprint":["0–60 mph","3.7 s"],"top":"180 mph","engine":"4.0L twin-turbo V8","torque":"516 lb-ft","gearbox":"9-speed AMG Speedshift","drive":"Rear-wheel drive","day":690,"about":"The final V8 generation of the C 63 coupe, with 503 hp sent to the rear wheels alone.","file":"assets/cars/mercedes-c63.glb","length":5.09,"paint":9278104}];const hireCost = (car, days) => Math.round((car.day * days * (days >= 7 ? 0.8 : days >= 3 ? 0.9 : 1)) / 10) * 10;
+const aud = (n) => `A${n.toLocaleString("en-AU")}`;
+const plainName = (car) => car.name.replace(/\u00a0/g, " ").replace(/\u2011/g, "-");
+
+/* ═══════════════ Section reveals + form ═══════════════ */
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("revealed")),
+  { threshold: 0.15 }
+);
+document.querySelectorAll(".section-head, .card, .trust-item, .booking-inner").forEach((el) => io.observe(el));
+
+/* ═══════════════ Booking form ═══════════════ */
+const form = document.getElementById("bookingForm");
+const field = form.elements;
+for (const car of CARS) field.car.add(new Option(`${plainName(car)} · ${aud(car.day)} a day`, plainName(car)));
+
+const DAY_MS = 864e5;
+const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const nextDay = (iso) => new Date(Date.parse(iso) + DAY_MS).toISOString().slice(0, 10);
+const today = isoDate(new Date());
+field.from.min = today;
+field.to.min = nextDay(today);
+
+function updateEstimate() {
+  if (field.from.value) {
+    field.to.min = nextDay(field.from.value);
+    if (field.to.value && field.to.value < field.to.min) field.to.value = field.to.min;
+  }
+  const car = CARS.find((c) => plainName(c) === field.car.value);
+  const days = (Date.parse(field.to.value) - Date.parse(field.from.value)) / DAY_MS;
+  const estimate = document.getElementById("estimate");
+  if (!car || !(days > 0)) {
+    estimate.textContent = "Pick a car and your dates to see an estimate.";
+    return;
+  }
+  const total = document.createElement("b");
+  total.textContent = aud(hireCost(car, days));
+  const saving = days >= 7 ? ", 20% off the daily rate" : days >= 3 ? ", 10% off the daily rate" : "";
+  estimate.replaceChildren("Estimated hire ", total,
+    ` for ${days} ${days === 1 ? "day" : "days"}${saving}. Bond${field.handover.value === "Deliver it to me" ? " and delivery" : ""} quoted separately.`);
+}
+form.addEventListener("change", updateEstimate);
+updateEstimate();
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!form.reportValidity()) return;
+  form.querySelectorAll("input, select, textarea, button").forEach((el) => (el.disabled = true));
+  document.getElementById("formDone").hidden = false;
+});
+
+// Every "book" button on the page lands here with whatever it already knows.
+let autoNote = "";
+function prefillBooking({ car, handover, note } = {}) {
+  if (car) field.car.value = car;
+  if (handover) field.handover.value = handover;
+  // replace our own earlier note, never something the visitor typed
+  if (note && (!field.notes.value.trim() || field.notes.value === autoNote)) field.notes.value = autoNote = note;
+  updateEstimate();
+  document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => field.name.focus({ preventScroll: true }), 650);
+}
+
+document.querySelectorAll("[data-tier]").forEach((btn) => {
+  btn.addEventListener("click", () => prefillBooking({ note: `Interested in ${btn.dataset.tier}.` }));
+});
+
+// "from" prices follow the cheapest car, so they never drift from the rates above
+const cheapest = CARS.reduce((a, b) => (b.day < a.day ? b : a));
+document.querySelectorAll("[data-from-days]").forEach((el) => {
+  el.textContent = aud(hireCost(cheapest, Number(el.dataset.fromDays)));
+});
+
+/* ═══════════════ Workshop panel: each press shows the next photo and details ═══════════════ */
+const trustPhotos = document.querySelectorAll("#trustBand .trust-photos img");
+const trustSlides = document.querySelectorAll("#trustBand .trust-slide");
+let trustAt = 0;
+document.getElementById("trustNext").addEventListener("click", (e) => {
+  trustAt = (trustAt + 1) % trustSlides.length;
+  for (const set of [trustPhotos, trustSlides]) set.forEach((el, i) => el.classList.toggle("on", i === trustAt));
+  document.getElementById("trustCount").textContent = `${trustAt + 1} of ${trustSlides.length}`;
+  e.currentTarget.textContent = trustAt === trustSlides.length - 1 ? "Back to start" : "More information";
+});
+
+/* ═══════════════ Location detail modal ═══════════════ */
+const modal = document.getElementById("locationModal");
+const modalImg = document.getElementById("modalImg");
+const modalTag = document.getElementById("modalTag");
+const modalTitle = document.getElementById("modalTitle");
+const modalDetail = document.getElementById("modalDetail");
+const modalSpecs = document.getElementById("modalSpecs");
+const modalCta = document.getElementById("modalCta");
+let lastFocused = null;
+
+function openLocation(card) {
+  lastFocused = card;
+  modalImg.src = card.dataset.img;
+  modalImg.alt = card.querySelector("img")?.alt || "";
+  modalTag.textContent = card.dataset.tag;
+  modalTitle.textContent = card.dataset.title;
+  modalDetail.textContent = card.dataset.detail;
+  modalSpecs.innerHTML = "";
+  (card.dataset.specs || "").split("|").forEach((s) => {
+    if (!s) return;
+    const li = document.createElement("li");
+    li.textContent = s;
+    modalSpecs.appendChild(li);
+  });
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  modalCta.focus();
+}
+
+function closeLocation() {
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (lastFocused) lastFocused.focus();
+}
+
+document.querySelectorAll("[data-location]").forEach((card) => {
+  card.addEventListener("click", () => openLocation(card));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLocation(card); }
+  });
+});
+
+modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeLocation));
+modalCta.addEventListener("click", () => {
+  closeLocation();
+  prefillBooking({ handover: modalTitle.textContent });
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeLocation(); });
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const noGL=()=>{try{const c=document.createElement('canvas');const gl=c.getContext('webgl2')||c.getContext('webgl');if(!gl)return true;gl.getExtension('WEBGL_lose_context')?.loseContext();return false}catch{return true}};
+let ok=false;
+try{if(!reduce&&!noGL()){await import('./main.js?v=17');ok=true;document.body.classList.remove('no-3d');window.dispatchEvent(new Event('resize'));}}catch(e){console.warn('Cinematic view unavailable; using photo mode.')}
+if(!ok){fallbackInit()}
+const booking=document.getElementById('bookingForm');
+booking.querySelector('[type=submit]').disabled=false;
+document.querySelectorAll('.fleet-choose').forEach(a=>a.addEventListener('click',()=>{if(!booking.elements.car.disabled){booking.elements.car.value=a.dataset.car;booking.dispatchEvent(new Event('change'));}}));
+document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40),{passive:true});
+</script>
 </body>
 </html>
